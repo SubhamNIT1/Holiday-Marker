@@ -1,0 +1,17 @@
+<h2>Holidays</h2>
+<ul>
+  <li *ngFor="let holiday of holidays" (click)="selectHoliday(holiday)" [class.selected]="holiday === selectedHoliday">
+    {{ holiday.name }} — {{ holiday.date }}
+    <button (click)="toggleHolidayStatus(holiday); $event.stopPropagation()" 
+            [ngClass]="{'over': holiday.isOver, 'upcoming': !holiday.isOver}">
+      {{ holiday.isOver ? 'Over' : 'Upcoming' }}
+    </button>
+  </li>
+</ul>
+
+<div *ngIf="selectedHoliday" class="details">
+  <h3>{{ selectedHoliday.name }}</h3>
+  <p><strong>Date:</strong> {{ selectedHoliday.date }}</p>
+  <p>{{ selectedHoliday.description }}</p>
+  <p><strong>Status:</strong> {{ selectedHoliday.isOver ? 'This holiday is over.' : 'This holiday is upcoming.' }}</p>
+</div>
